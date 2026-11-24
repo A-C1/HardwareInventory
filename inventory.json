@@ -197,31 +197,42 @@
     },
     {
       "id": "COM-002",
-      "name": "MCP2515 CAN bus module (TJA1050)",
+      "name": "MCP2515 CAN bus module (HW-184)",
       "category": "Communication",
       "quantity": 2,
       "location": "",
-      "part_number": "MCP2515 + TJA1050",
+      "part_number": "HW-184 (MCP2515 + TJA1050)",
       "summary": "Lets an Arduino or similar board talk on a CAN bus.",
-      "description": "A small module that adds CAN bus to microcontrollers that don't have it, connected over SPI. Two of these plus two Arduinos are a classic way to learn CAN communication, and they can also talk to the RS485 CAN HAT on the Raspberry Pi.",
+      "description": "A small module that adds CAN bus to microcontrollers that don't have it, connected over SPI (pins INT, SCK, SI, SO, CS, GND, VCC). The CAN wires connect to the blue screw terminal (H and L). Two of these plus two Arduinos are a classic way to learn CAN communication, and they can also talk to the RS485 CAN HAT on the Raspberry Pi. The crystal is 8MHz: set the library to 8MHz (e.g. MCP_8MHZ in the mcp_can Arduino library), or CAN won't work. Jumper J1 connects the 120Ω termination resistor: fit it only on the two boards at the ends of the bus.",
       "specs": {
         "Controller": "MCP2515 (SPI)",
-        "Transceiver": "TJA1050"
+        "Transceiver": "TJA1050",
+        "Crystal": "8MHz",
+        "Supply": "5V (VCC pin)",
+        "Pins": "INT, SCK, SI, SO, CS, GND, VCC",
+        "Termination": "120Ω via jumper J1"
       },
       "tags": [
         "can",
-        "spi"
+        "spi",
+        "hw-184",
+        "mcp2515"
       ],
-      "photos": [],
-      "confidence": "medium",
-      "review": "Listed on the Robu order but not photographed. Find them and add a photo.",
+      "photos": [
+        {
+          "file": "images/COM-002-1.jpg",
+          "source": "HardwarePics/COM-002_mcp2515_hw184.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
       "order": {
         "vendor": "Robu.in",
         "order_id": "1968234",
         "date": "2024-03-16",
         "unit_price": "₹159"
       },
-      "notes": ""
+      "notes": "Board silkscreen says HW-184; that is the common name for this module. In the photo, the top board appears to have the J1 termination jumper fitted and the bottom one has bare J1 pins. Its SPI pins are 5V logic: use a level shifter with the 3.3V Raspberry Pi."
     },
     {
       "id": "DRV-001",
