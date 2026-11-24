@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware Inventory</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1b1f24; --muted:#5f6b7a; --line:#e2e6eb;
+  --accent:#2563eb; --accent-ink:#fff; --warn-bg:#fff4d6; --warn-ink:#8a5a00;
+  --danger:#c62828; --chip:#eef1f5; --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#111418; --panel:#1a1f25; --ink:#e7ebf0; --muted:#98a3b1; --line:#2b333c;
+    --accent:#5b8cff; --accent-ink:#0b1020; --warn-bg:#3a2f12; --warn-ink:#ffd57a;
+    --danger:#ff6b6b; --chip:#232a32; --shadow:0 1px 2px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:1400px;margin:0 auto}
+h1{font-size:18px;margin:0 12px 0 0;white-space:nowrap}
+.count{color:var(--muted);font-size:13px}
+#q{flex:1 1 240px;min-width:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.btn{border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.danger{color:var(--danger)}
+.btn.on{background:var(--warn-bg);color:var(--warn-ink);border-color:transparent}
+.chips{display:flex;gap:6px;flex-wrap:wrap;max-width:1400px;margin:10px auto 0}
+.chip{border:0;background:var(--chip);padding:4px 10px;border-radius:999px;cursor:pointer;font-size:13px}
+.chip.on{background:var(--accent);color:var(--accent-ink)}
+main{max-width:1400px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;cursor:pointer}
+.card:hover{border-color:var(--muted)}
+.thumb{aspect-ratio:4/3;background:var(--chip) center/contain no-repeat;position:relative}
+.thumb.empty{display:grid;place-items:center;color:var(--muted);font-size:13px}
+.badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.65);color:#fff;font:600 11px/1 ui-monospace,monospace;padding:4px 6px;border-radius:5px}
+.flag{position:absolute;top:8px;right:8px;background:var(--warn-bg);color:var(--warn-ink);font-size:11px;font-weight:600;padding:3px 7px;border-radius:5px}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.name{font-weight:600;line-height:1.25}
+.sum{color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:4px;margin-left:auto}
+.qty button{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--panel);cursor:pointer;line-height:1}
+.qty b{min-width:22px;text-align:center;color:var(--ink)}
+.empty-state{color:var(--muted);text-align:center;padding:60px 0}
+dialog{border:0;border-radius:14px;padding:0;width:min(1000px,calc(100vw - 32px));max-height:calc(100vh - 32px);background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);max-height:calc(100vh - 32px)}
+.photos{padding:16px;border-right:1px solid var(--line);overflow:auto}
+.main-photo{width:100%;aspect-ratio:4/3;background:var(--chip) center/contain no-repeat;border-radius:10px;display:grid;place-items:center;color:var(--muted)}
+.strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.strip .t{width:64px;height:48px;border-radius:6px;background:var(--chip) center/cover;cursor:pointer;position:relative;border:2px solid transparent}
+.strip .t.sel{border-color:var(--accent)}
+.strip .t .x{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;border:0;background:var(--danger);color:#fff;font-size:12px;line-height:20px;padding:0;cursor:pointer}
+.drop{margin-top:10px;border:1.5px dashed var(--line);border-radius:10px;padding:12px;text-align:center;color:var(--muted);font-size:13px;cursor:pointer}
+.drop.over{border-color:var(--accent);color:var(--accent)}
+.src{font-size:12px;color:var(--muted);margin-top:8px;word-break:break-all}
+.src a{color:inherit}
+form{padding:16px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+label input,label select,label textarea{font-weight:400;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{resize:vertical}
+.review{background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:8px 10px;font-size:13px;display:flex;gap:8px;align-items:flex-start}
+.review textarea{flex:1;background:transparent;border:0;color:inherit;padding:0;min-height:38px}
+.actions{display:flex;gap:8px;align-items:center;position:sticky;bottom:-16px;background:var(--panel);padding:10px 0 2px;border-top:1px solid var(--line)}
+.actions .spacer{flex:1}
+.idline{display:flex;gap:8px;align-items:center}
+.idline code{font-weight:700;background:var(--chip);padding:3px 7px;border-radius:5px}
+.idline a{font-size:12px;color:var(--muted)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+#toast.show{opacity:1}
+@media (max-width:760px){
+  .dlg{grid-template-columns:1fr;overflow:auto}
+  .photos{border-right:0;border-bottom:1px solid var(--line)}
+  .row{grid-template-columns:1fr}
+  h1{width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>Hardware Inventory</h1>
+    <input id="q" type="search" placeholder="Search name, ID, part number, tag, description…" autocomplete="off">
+    <button class="btn" id="reviewBtn" title="Show items with an open question">Needs review</button>
+    <button class="btn primary" id="addBtn">+ Add part</button>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<main><div class="grid" id="grid"></div><div class="empty-state" id="empty" hidden>No parts match.</div></main>
+
+<dialog id="dlg">
+  <div class="dlg">
+    <div class="photos">
+      <div class="main-photo" id="mainPhoto"></div>
+      <div class="strip" id="strip"></div>
+      <div class="drop" id="drop">Drop photos here, paste, or <u>choose files</u></div>
+      <input type="file" id="file" accept="image/*" multiple hidden>
+      <div class="src" id="src"></div>
+    </div>
+    <form id="form" autocomplete="off">
+      <div class="idline"><code id="fid">NEW</code><a id="permalink" href="#"></a></div>
+      <label>Name<input name="name" required></label>
+      <div class="row">
+        <label>Category<select name="category" required></select></label>
+        <label>Quantity<input name="quantity" type="number" min="0" step="1"></label>
+      </div>
+      <div class="row">
+        <label>Storage location<input name="location" placeholder="e.g. Box A, drawer 2"></label>
+        <label>Part number<input name="part_number"></label>
+      </div>
+      <label>What it does (one line)<input name="summary"></label>
+      <label>Description<textarea name="description" rows="5"></textarea></label>
+      <label>Specs (one per line, "Key: value")<textarea name="specs" rows="4"></textarea></label>
+      <div class="row">
+        <label>Tags (comma separated)<input name="tags"></label>
+        <label>Confidence<select name="confidence"><option>high</option><option>medium</option><option>low</option></select></label>
+      </div>
+      <label>Notes<textarea name="notes" rows="2"></textarea></label>
+      <div class="row">
+        <label>Bought from<input name="o_vendor"></label>
+        <label>Order date<input name="o_date" placeholder="YYYY-MM-DD"></label>
+      </div>
+      <div class="row">
+        <label>Order ID<input name="o_id"></label>
+        <label>Unit price<input name="o_price"></label>
+      </div>
+      <label>Open question
+        <div class="review"><textarea name="review" rows="2" placeholder="Nothing to check"></textarea><button type="button" class="btn" id="resolve">Resolved</button></div>
+      </label>
+      <div class="actions">
+        <button type="button" class="btn danger" id="del">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="cancel">Cancel</button>
+        <button type="submit" class="btn primary" id="save">Save</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+<div id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let inv = {categories: [], items: []};
+let state = {cat: "", review: false, q: ""};
+let cur = null;          // item being edited (null = new)
+let pending = [];        // photos queued for a new item (data URLs)
+let sel = 0;             // selected photo index
+
+async function api(method, url, body) {
+  const r = await fetch(url, {method, headers: body ? {"Content-Type": "application/json"} : {}, body: body ? JSON.stringify(body) : undefined});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200); }
+
+async function load() {
+  try { inv = await api("GET", "/api/inventory"); }
+  catch (e) { $("#grid").innerHTML = `<p class="empty-state">Could not load inventory: ${esc(e.message)}. Is <code>python3 serve.py</code> running?</p>`; return; }
+  renderChips(); render(); openFromHash();
+}
+
+function matches(it) {
+  if (state.cat && it.category !== state.cat) return false;
+  if (state.review && !it.review) return false;
+  if (!state.q) return true;
+  const hay = [it.id, it.name, it.part_number, it.summary, it.description, it.location, it.notes, ...(it.tags||[]), ...Object.entries(it.specs||{}).flat()].join(" ").toLowerCase();
+  return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+}
+
+function renderChips() {
+  const counts = {};
+  inv.items.forEach(i => counts[i.category] = (counts[i.category]||0) + 1);
+  const chip = (name, label, n) => `<button class="chip ${state.cat===name?"on":""}" data-cat="${esc(name)}">${esc(label)} <span>${n}</span></button>`;
+  $("#chips").innerHTML = chip("", "All", inv.items.length) + inv.categories.filter(c => counts[c.name]).map(c => chip(c.name, c.name, counts[c.name])).join("");
+  const nr = inv.items.filter(i => i.review).length;
+  $("#reviewBtn").textContent = `Needs review (${nr})`;
+  $("#reviewBtn").classList.toggle("on", state.review);
+  const sel = $("select[name=category]");
+  sel.innerHTML = inv.categories.map(c => `<option>${esc(c.name)}</option>`).join("");
+}
+
+function render() {
+  const list = inv.items.filter(matches);
+  $("#count").textContent = `${list.length} of ${inv.items.length} parts`;
+  $("#empty").hidden = list.length > 0;
+  $("#grid").innerHTML = list.map(it => {
+    const ph = it.photos?.[0];
+    return `<article class="card" data-id="${esc(it.id)}">
+      <div class="thumb ${ph?"":"empty"}" style="${ph?`background-image:url('/${encodeURI(ph.file)}')`:""}">${ph?"":"No photo yet"}
+        <span class="badge">${esc(it.id)}</span>${it.review?`<span class="flag" title="${esc(it.review)}">check</span>`:""}</div>
+      <div class="body"><div class="name">${esc(it.name)}</div><div class="sum">${esc(it.summary)}</div>
+        <div class="foot"><span>${esc(it.location || it.category)}</span>
+          <span class="qty"><button data-q="-1" aria-label="decrease">−</button><b>${it.quantity}</b><button data-q="1" aria-label="increase">+</button></span></div></div>
+    </article>`;
+  }).join("");
+}
+
+$("#chips").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; state.cat = b.dataset.cat; renderChips(); render(); };
+$("#reviewBtn").onclick = () => { state.review = !state.review; renderChips(); render(); };
+$("#q").oninput = e => { state.q = e.target.value.trim(); render(); };
+$("#grid").onclick = async e => {
+  const card = e.target.closest(".card"); if (!card) return;
+  const it = inv.items.find(i => i.id === card.dataset.id);
+  const qb = e.target.closest("[data-q]");
+  if (qb) {
+    const q = Math.max(0, it.quantity + Number(qb.dataset.q));
+    try { Object.assign(it, await api("PUT", `/api/items/${it.id}`, {quantity: q})); render(); } catch (err) { toast(err.message); }
+    return;
+  }
+  location.hash = it.id;
+};
+
+// ---------- dialog
+const F = () => $("#form").elements;
+function openItem(it) {
+  cur = it; pending = []; sel = 0;
+  const f = F();
+  f.name.value = it?.name || ""; f.category.value = it?.category || state.cat || inv.categories[0]?.name;
+  f.quantity.value = it?.quantity ?? 1; f.location.value = it?.location || ""; f.part_number.value = it?.part_number || "";
+  f.summary.value = it?.summary || ""; f.description.value = it?.description || "";
+  f.specs.value = Object.entries(it?.specs || {}).map(([k, v]) => `${k}: ${v}`).join("\n");
+  f.tags.value = (it?.tags || []).join(", "); f.confidence.value = it?.confidence || "high";
+  f.notes.value = it?.notes || ""; f.review.value = it?.review || "";
+  const o = it?.order || {};
+  f.o_vendor.value = o.vendor || ""; f.o_date.value = o.date || ""; f.o_id.value = o.order_id || ""; f.o_price.value = o.unit_price || "";
+  $("#fid").textContent = it?.id || "NEW";
+  $("#permalink").textContent = it ? "link to this part" : ""; $("#permalink").href = it ? `#${it.id}` : "#";
+  $("#del").hidden = !it;
+  renderPhotos();
+  if (!$("#dlg").open) $("#dlg").showModal();
+}
+function photoList() { return cur ? cur.photos.map(p => ({url: "/" + encodeURI(p.file), src: p.source})) : pending.map(d => ({url: d})); }
+function renderPhotos() {
+  const ps = photoList(); if (sel >= ps.length) sel = Math.max(0, ps.length - 1);
+  const m = $("#mainPhoto");
+  m.style.backgroundImage = ps[sel] ? `url('${ps[sel].url}')` : ""; m.textContent = ps[sel] ? "" : "No photo yet";
+  $("#strip").innerHTML = ps.map((p, i) => `<div class="t ${i===sel?"sel":""}" data-i="${i}" style="background-image:url('${p.url}')"><button type="button" class="x" data-rm="${i}" title="Remove photo">×</button></div>`).join("");
+  const s = ps[sel]?.src;
+  $("#src").innerHTML = s ? `Cropped from original: <a href="/${encodeURI(s)}" target="_blank">${esc(s)}</a>` : "";
+}
+$("#strip").onclick = async e => {
+  const rm = e.target.closest("[data-rm]");
+  if (rm) {
+    const i = Number(rm.dataset.rm);
+    if (!cur) { pending.splice(i, 1); return renderPhotos(); }
+    if (!confirm("Remove this photo from the part? (The file is kept in images/deleted/.)")) return;
+    try { Object.assign(cur, await api("DELETE", `/api/items/${cur.id}/photos/${i}`)); renderPhotos(); render(); } catch (err) { toast(err.message); }
+    return;
+  }
+  const t = e.target.closest(".t"); if (t) { sel = Number(t.dataset.i); renderPhotos(); }
+};
+$("#mainPhoto").onclick = () => { const p = photoList()[sel]; if (p && cur) window.open(p.url, "_blank"); };
+
+const readFile = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(f); });
+async function addFiles(files) {
+  const imgs = [...files].filter(f => f.type.startsWith("image/")); if (!imgs.length) return;
+  for (const f of imgs) {
+    const data = await readFile(f);
+    if (!cur) { pending.push(data); continue; }
+    try { Object.assign(cur, await api("POST", `/api/items/${cur.id}/photos`, {data})); } catch (err) { toast(err.message); }
+  }
+  sel = photoList().length - 1; renderPhotos(); render();
+  toast(cur ? "Photo added" : "Photo will be uploaded when you save");
+}
+const drop = $("#drop");
+drop.onclick = () => $("#file").click();
+$("#file").onchange = e => { addFiles(e.target.files); e.target.value = ""; };
+drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); addFiles(e.dataTransfer.files); };
+$("#dlg").addEventListener("paste", e => { if (e.clipboardData?.files?.length) addFiles(e.clipboardData.files); });
+
+function formData() {
+  const f = F(); const specs = {};
+  f.specs.value.split("\n").forEach(l => { const i = l.indexOf(":"); if (i > 0) specs[l.slice(0, i).trim()] = l.slice(i + 1).trim(); else if (l.trim()) specs[l.trim()] = ""; });
+  const order = {vendor: f.o_vendor.value.trim(), date: f.o_date.value.trim(), order_id: f.o_id.value.trim(), unit_price: f.o_price.value.trim()};
+  Object.keys(order).forEach(k => { if (!order[k]) delete order[k]; });
+  return {name: f.name.value.trim(), category: f.category.value, quantity: Number(f.quantity.value || 0), location: f.location.value.trim(),
+    part_number: f.part_number.value.trim(), summary: f.summary.value.trim(), description: f.description.value.trim(), specs,
+    tags: f.tags.value.split(",").map(t => t.trim()).filter(Boolean), confidence: f.confidence.value, notes: f.notes.value.trim(),
+    review: f.review.value.trim(), order: Object.keys(order).length ? order : null};
+}
+$("#form").onsubmit = async e => {
+  e.preventDefault();
+  const body = formData(); $("#save").disabled = true;
+  try {
+    if (cur) { Object.assign(cur, await api("PUT", `/api/items/${cur.id}`, body)); toast("Saved"); }
+    else {
+      let it = await api("POST", "/api/items", body);
+      for (const data of pending) it = await api("POST", `/api/items/${it.id}/photos`, {data});
+      inv.items.push(it); toast(`Added ${it.id}`); history.replaceState(null, "", "#" + it.id);
+    }
+    closeDlg(); renderChips(); render();
+  } catch (err) { toast(err.message); }
+  finally { $("#save").disabled = false; }
+};
+$("#resolve").onclick = () => { F().review.value = ""; F().confidence.value = "high"; toast("Question cleared. Press Save to keep it."); };
+$("#del").onclick = async () => {
+  if (!cur || !confirm(`Delete ${cur.id} "${cur.name}"? Its photos move to images/deleted/.`)) return;
+  try { await api("DELETE", `/api/items/${cur.id}`); inv.items = inv.items.filter(i => i !== cur); toast(`Deleted ${cur.id}`); closeDlg(); renderChips(); render(); }
+  catch (err) { toast(err.message); }
+};
+function closeDlg() { if ($("#dlg").open) $("#dlg").close(); }
+$("#cancel").onclick = closeDlg;
+$("#dlg").addEventListener("close", () => { cur = null; pending = []; if (location.hash) history.replaceState(null, "", location.pathname); });
+$("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) closeDlg(); });
+$("#addBtn").onclick = () => openItem(null);
+
+function openFromHash() {
+  const id = decodeURIComponent(location.hash.slice(1)); if (!id) return closeDlg();
+  const it = inv.items.find(i => i.id.toLowerCase() === id.toLowerCase());
+  if (it) openItem(it); else toast(`No part ${id}`);
+}
+window.addEventListener("hashchange", openFromHash);
+load();
+</script>
+</body>
+</html>

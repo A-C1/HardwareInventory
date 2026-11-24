@@ -1,0 +1,11 @@
+# editor / temp files
+.~lock.*
+*.json.tmp
+__pycache__/
+
+# large original photos (kept on disk, not in git history)
+HardwarePics/
+OrderPics/
+
+# photos removed from items
+images/deleted/

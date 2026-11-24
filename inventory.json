@@ -1,0 +1,1224 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Boards & Computers",
+      "prefix": "BRD"
+    },
+    {
+      "name": "Communication",
+      "prefix": "COM"
+    },
+    {
+      "name": "Motor Drivers & Relays",
+      "prefix": "DRV"
+    },
+    {
+      "name": "ICs",
+      "prefix": "IC"
+    },
+    {
+      "name": "Sensors",
+      "prefix": "SEN"
+    },
+    {
+      "name": "Displays & LEDs",
+      "prefix": "DSP"
+    },
+    {
+      "name": "Motors & Actuators",
+      "prefix": "MOT"
+    },
+    {
+      "name": "Input & Controls",
+      "prefix": "INP"
+    },
+    {
+      "name": "Power",
+      "prefix": "PWR"
+    },
+    {
+      "name": "Prototyping",
+      "prefix": "PRT"
+    },
+    {
+      "name": "Tools",
+      "prefix": "TOOL"
+    },
+    {
+      "name": "Storage",
+      "prefix": "STO"
+    },
+    {
+      "name": "Kits",
+      "prefix": "KIT"
+    }
+  ],
+  "items": [
+    {
+      "id": "BRD-001",
+      "name": "Raspberry Pi 5 (8GB)",
+      "category": "Boards & Computers",
+      "quantity": 1,
+      "location": "",
+      "part_number": "Raspberry Pi 5 Model B 8GB",
+      "summary": "A full small computer that runs Linux; use it as the 'brain' for projects that need networking, a camera, a screen or heavy software.",
+      "description": "A credit-card-sized computer. It runs Raspberry Pi OS (Linux), has Wi-Fi, Bluetooth, USB, Ethernet and two HDMI outputs, and a 40-pin GPIO header for wiring sensors and modules. It is much more powerful than an Arduino but is not real-time, and its GPIO pins are 3.3V only (5V signals can damage it). Needs a 5V 5A USB-C supply and a microSD card for the operating system.",
+      "specs": {
+        "CPU": "Quad-core Arm Cortex-A76, 2.4GHz",
+        "RAM": "8GB",
+        "GPIO logic": "3.3V (not 5V tolerant)",
+        "Power": "5V 5A USB-C"
+      },
+      "tags": [
+        "linux",
+        "wifi",
+        "gpio",
+        "hat"
+      ],
+      "photos": [
+        {
+          "file": "images/BRD-001-1.jpg",
+          "source": "HardwarePics/20261124_190209.jpg"
+        },
+        {
+          "file": "images/BRD-001-2.jpg",
+          "source": "HardwarePics/20261124_190209.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": {
+        "vendor": "Robu.in",
+        "order_id": "1954552",
+        "date": "2024-03-08",
+        "unit_price": "₹8,248"
+      },
+      "notes": ""
+    },
+    {
+      "id": "BRD-002",
+      "name": "Arduino Uno R3-compatible board",
+      "category": "Boards & Computers",
+      "quantity": 1,
+      "location": "",
+      "part_number": "Uno R3 clone (ATmega328P)",
+      "summary": "A beginner-friendly microcontroller board for reading sensors and controlling LEDs, motors and relays.",
+      "description": "Runs one program (a 'sketch') written in the Arduino IDE, starting instantly when powered. It has 14 digital pins (6 with PWM for dimming/speed control), 6 analog inputs, and works at 5V logic, which makes it compatible with most hobby modules in this inventory. Powered by USB or a 7–12V barrel jack.",
+      "specs": {
+        "Microcontroller": "ATmega328P",
+        "Logic level": "5V",
+        "Digital I/O": "14 (6 PWM)",
+        "Analog inputs": "6",
+        "Power": "USB or 7–12V DC jack"
+      },
+      "tags": [
+        "arduino",
+        "microcontroller",
+        "5v"
+      ],
+      "photos": [
+        {
+          "file": "images/BRD-002-1.jpg",
+          "source": "HardwarePics/20261124_190326.jpg"
+        }
+      ],
+      "confidence": "medium",
+      "review": "The starter kit was sold as 'for Uno R4', but this board looks like an Uno R3 clone (large DIP ATmega328P chip). Confirm the board version.",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "BRD-003",
+      "name": "TI C2000 LaunchPad (LAUNCHXL-F28379D)",
+      "category": "Boards & Computers",
+      "quantity": 1,
+      "location": "",
+      "part_number": "LAUNCHXL-F28379D",
+      "summary": "A Texas Instruments development board built for precise real-time control, especially motor control and power electronics.",
+      "description": "Development board for the TMS320F28379D dual-core C2000 microcontroller. It is designed for fast control loops: motor control, digital power supplies, inverters. It has high-resolution PWM, fast ADCs and CAN. Programmed with TI's Code Composer Studio rather than the Arduino IDE, so it is more advanced than the Arduino. 3.3V logic.",
+      "specs": {
+        "MCU": "TMS320F28379D (dual C28x cores, 200MHz)",
+        "Logic level": "3.3V",
+        "Programming": "On-board XDS100v2 debugger via USB"
+      },
+      "tags": [
+        "ti",
+        "c2000",
+        "motor-control",
+        "dsp"
+      ],
+      "photos": [
+        {
+          "file": "images/BRD-003-1.jpg",
+          "source": "HardwarePics/20261124_190349.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": ""
+    },
+    {
+      "id": "COM-001",
+      "name": "Waveshare RS485 CAN HAT",
+      "category": "Communication",
+      "quantity": 1,
+      "location": "",
+      "part_number": "Waveshare RS485 CAN HAT (Rev2.1)",
+      "summary": "Adds CAN bus and RS485 industrial communication to a Raspberry Pi.",
+      "description": "A board that plugs on top of the Raspberry Pi's 40-pin header. CAN bus is used in cars and robots to connect many controllers on two wires; RS485 is a robust long-distance serial link used in industrial equipment. Screw terminals on the side connect the bus wires (CAN H/L, RS485 A/B). A switch enables the 120Ω termination resistor.",
+      "specs": {
+        "CAN controller": "MCP2515 (SPI)",
+        "Interfaces": "CAN + RS485",
+        "Fits": "Raspberry Pi 40-pin header"
+      },
+      "tags": [
+        "can",
+        "rs485",
+        "raspberry-pi",
+        "hat"
+      ],
+      "photos": [
+        {
+          "file": "images/COM-001-1.jpg",
+          "source": "HardwarePics/20261124_184638.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": {
+        "vendor": "Robu.in",
+        "order_id": "1968234",
+        "date": "2024-03-16",
+        "unit_price": "₹893"
+      },
+      "notes": ""
+    },
+    {
+      "id": "COM-002",
+      "name": "MCP2515 CAN bus module (TJA1050)",
+      "category": "Communication",
+      "quantity": 2,
+      "location": "",
+      "part_number": "MCP2515 + TJA1050",
+      "summary": "Lets an Arduino or similar board talk on a CAN bus.",
+      "description": "A small module that adds CAN bus to microcontrollers that don't have it, connected over SPI. Two of these plus two Arduinos are a classic way to learn CAN communication, and they can also talk to the RS485 CAN HAT on the Raspberry Pi.",
+      "specs": {
+        "Controller": "MCP2515 (SPI)",
+        "Transceiver": "TJA1050"
+      },
+      "tags": [
+        "can",
+        "spi"
+      ],
+      "photos": [],
+      "confidence": "medium",
+      "review": "Listed on the Robu order but not photographed. Find them and add a photo.",
+      "order": {
+        "vendor": "Robu.in",
+        "order_id": "1968234",
+        "date": "2024-03-16",
+        "unit_price": "₹159"
+      },
+      "notes": ""
+    },
+    {
+      "id": "DRV-001",
+      "name": "DRV8833 dual DC motor driver",
+      "category": "Motor Drivers & Relays",
+      "quantity": 1,
+      "location": "",
+      "part_number": "DRV8833",
+      "summary": "Drives two small DC motors (or one stepper) forward/backward with speed control.",
+      "description": "A microcontroller pin cannot power a motor directly. This driver takes control signals from the Arduino/Pi and switches higher motor current. It suits small motors such as the N20 gear motor, and works with low supply voltages.",
+      "specs": {
+        "Channels": "2 H-bridges",
+        "Motor supply": "2.7–10.8V",
+        "Current": "about 1.5A per channel"
+      },
+      "tags": [
+        "motor-driver",
+        "h-bridge"
+      ],
+      "photos": [],
+      "confidence": "medium",
+      "review": "Listed on the Robu order but not photographed. Find it and add a photo.",
+      "order": {
+        "vendor": "Robu.in",
+        "order_id": "1968234",
+        "date": "2024-03-16",
+        "unit_price": "₹65"
+      },
+      "notes": "Note: its 10.8V limit is below the 12V rating of MOT-003/MOT-004, so it will run them only at reduced voltage."
+    },
+    {
+      "id": "DRV-002",
+      "name": "ULN2003 stepper motor driver board",
+      "category": "Motor Drivers & Relays",
+      "quantity": 1,
+      "location": "",
+      "part_number": "ULN2003",
+      "summary": "The driver board for the 28BYJ-48 stepper motors.",
+      "description": "A small board with the ULN2003 chip that switches the four coils of the 28BYJ-48 stepper motor (MOT-002); the motor's white connector plugs straight in. Four inputs (IN1–IN4) go to the microcontroller. LEDs show which coil is active.",
+      "specs": {
+        "Chip": "ULN2003 (7-channel Darlington array)",
+        "Supply": "5–12V"
+      },
+      "tags": [
+        "stepper",
+        "driver"
+      ],
+      "photos": [
+        {
+          "file": "images/DRV-002-1.jpg",
+          "source": "HardwarePics/20261124_184832.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "DRV-003",
+      "name": "5V single-channel relay module",
+      "category": "Motor Drivers & Relays",
+      "quantity": 1,
+      "location": "",
+      "part_number": "SRD-05VDC-SL-C",
+      "summary": "An electrically-controlled switch: lets an Arduino turn mains or high-current devices on and off.",
+      "description": "A microcontroller pin energises the relay coil, which mechanically closes a separate switch (screw terminals COM/NO/NC). Lets low-voltage electronics switch lamps, pumps or other loads. Caution: mains voltage is dangerous; beginners should only switch low-voltage DC loads.",
+      "specs": {
+        "Coil": "5V",
+        "Contact rating": "10A 250VAC / 10A 30VDC",
+        "Inputs": "VCC, GND, IN"
+      },
+      "tags": [
+        "relay",
+        "switch"
+      ],
+      "photos": [
+        {
+          "file": "images/DRV-003-1.jpg",
+          "source": "HardwarePics/20261124_184734.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "IC-001",
+      "name": "74HC595 shift register (likely)",
+      "category": "ICs",
+      "quantity": 1,
+      "location": "",
+      "part_number": "74HC595",
+      "summary": "Turns 3 microcontroller pins into 8 outputs; often used to drive LED displays.",
+      "description": "A 16-pin chip in the same packet as the LED matrix and 4-digit display. Starter kits normally include a 74HC595 for driving these displays without using up many Arduino pins. Plugs into a breadboard across the centre gap.",
+      "specs": {
+        "Package": "16-pin DIP"
+      },
+      "tags": [
+        "shift-register",
+        "ic"
+      ],
+      "photos": [
+        {
+          "file": "images/IC-001-1.jpg",
+          "source": "HardwarePics/20261124_184743.jpg"
+        },
+        {
+          "file": "images/IC-001-2.jpg",
+          "source": "HardwarePics/20261124_184743.jpg"
+        }
+      ],
+      "confidence": "medium",
+      "review": "Read the marking printed on the chip to confirm it is a 74HC595.",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "SEN-001",
+      "name": "HC-SR04 ultrasonic distance sensor",
+      "category": "Sensors",
+      "quantity": 1,
+      "location": "",
+      "part_number": "HC-SR04",
+      "summary": "Measures distance to an object (about 2cm to 4m) using sound echoes, like a bat.",
+      "description": "One 'eye' sends an ultrasonic ping and the other listens for the echo; the time taken gives the distance. Common in obstacle-avoiding robots, parking sensors and water-level meters. Pins: VCC, Trig, Echo, GND. The Echo pin outputs 5V, so use a voltage divider before connecting it to a Raspberry Pi.",
+      "specs": {
+        "Supply": "5V",
+        "Range": "about 2–400cm",
+        "Pins": "VCC, Trig, Echo, GND"
+      },
+      "tags": [
+        "distance",
+        "ultrasonic"
+      ],
+      "photos": [
+        {
+          "file": "images/SEN-001-1.jpg",
+          "source": "HardwarePics/20261124_184948.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "SEN-002",
+      "name": "DHT11 temperature & humidity sensor",
+      "category": "Sensors",
+      "quantity": 1,
+      "location": "",
+      "part_number": "DHT11",
+      "summary": "Measures air temperature and humidity.",
+      "description": "A simple digital sensor read with one data pin; Arduino libraries make it easy. Slow (one reading per second) and not very precise, but good for weather stations and room monitors.",
+      "specs": {
+        "Temperature": "0–50°C (±2°C)",
+        "Humidity": "20–90% RH (±5%)",
+        "Supply": "3.3–5V"
+      },
+      "tags": [
+        "temperature",
+        "humidity"
+      ],
+      "photos": [
+        {
+          "file": "images/SEN-002-1.jpg",
+          "source": "HardwarePics/20261124_185020.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "SEN-003",
+      "name": "Soil moisture sensor (probe + LM393 board)",
+      "category": "Sensors",
+      "quantity": 1,
+      "location": "",
+      "part_number": "Soil moisture probe + LM393 comparator module",
+      "summary": "Tells you how wet the soil is; used for automatic plant watering.",
+      "description": "Two parts that work together: the fork-shaped probe goes in the soil, and the small blue board with the LM393 chip reads it. The board gives an analog value (AO, how wet) and a digital on/off signal (DO) whose threshold is set with the blue trimmer screw. Pairs naturally with the water pump (MOT-005) and relay (DRV-003).",
+      "specs": {
+        "Outputs": "AO (analog), DO (digital)",
+        "Supply": "3.3–5V",
+        "Pins": "VCC, GND, DO, AO"
+      },
+      "tags": [
+        "soil",
+        "moisture",
+        "plants"
+      ],
+      "photos": [
+        {
+          "file": "images/SEN-003-1.jpg",
+          "source": "HardwarePics/20261124_184916.jpg"
+        },
+        {
+          "file": "images/SEN-003-2.jpg",
+          "source": "HardwarePics/20261124_184859.jpg"
+        }
+      ],
+      "confidence": "medium",
+      "review": "Confirm the blue LM393 board belongs with the soil probe (it could be a separate sensor's board).",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "SEN-004",
+      "name": "SW-520D tilt switch",
+      "category": "Sensors",
+      "quantity": 2,
+      "location": "",
+      "part_number": "SW-520D",
+      "summary": "Detects tilting or shaking: a tiny ball inside connects the pins when the switch is upright.",
+      "description": "Works like a button that is pressed by gravity. Connect between a digital pin and GND (with the internal pull-up enabled) and read whether it is tilted. Used for tilt alarms and shake detection.",
+      "specs": {
+        "Type": "Ball tilt switch, 2 pins"
+      },
+      "tags": [
+        "tilt",
+        "vibration"
+      ],
+      "photos": [
+        {
+          "file": "images/SEN-004-1.jpg",
+          "source": "HardwarePics/20261124_185229.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "SEN-005",
+      "name": "Photoresistor (LDR)",
+      "category": "Sensors",
+      "quantity": 3,
+      "location": "",
+      "part_number": "LDR (value unknown)",
+      "summary": "A light sensor whose resistance drops as light gets brighter.",
+      "description": "Used with a fixed resistor (e.g. 10kΩ) as a voltage divider into an analog pin to measure light level: automatic night lights, light-following robots.",
+      "specs": {},
+      "tags": [
+        "light",
+        "ldr"
+      ],
+      "photos": [
+        {
+          "file": "images/SEN-005-1.jpg",
+          "source": "HardwarePics/20261124_185133.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "SEN-006",
+      "name": "IR receiver (metal-shielded, likely VS1838B)",
+      "category": "Sensors",
+      "quantity": 1,
+      "location": "",
+      "part_number": "VS1838B (likely)",
+      "summary": "Receives signals from the IR remote control (INP-001).",
+      "description": "A 3-pin infrared receiver that decodes signals from TV-style remotes. With the IRremote Arduino library you can use the remote's buttons to control your project.",
+      "specs": {
+        "Supply": "about 3.3–5V",
+        "Carrier": "38kHz (typical)"
+      },
+      "tags": [
+        "infrared",
+        "remote"
+      ],
+      "photos": [
+        {
+          "file": "images/SEN-006-1.jpg",
+          "source": "HardwarePics/20261124_185133.jpg"
+        }
+      ],
+      "confidence": "medium",
+      "review": "Check it has 3 legs and read any marking to confirm it is an IR receiver.",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "SEN-007",
+      "name": "Unidentified black dome component",
+      "category": "Sensors",
+      "quantity": 1,
+      "location": "",
+      "part_number": "",
+      "summary": "Unknown: possibly an IR receiver, photodiode or flame sensor element.",
+      "description": "A small black dome-shaped component found in the same packet as the photoresistors. Not identified yet.",
+      "specs": {},
+      "tags": [
+        "unknown"
+      ],
+      "photos": [
+        {
+          "file": "images/SEN-007-1.jpg",
+          "source": "HardwarePics/20261124_185133.jpg"
+        }
+      ],
+      "confidence": "low",
+      "review": "What is this? Count its legs and look for printed text, or photograph it from the side.",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "DSP-001",
+      "name": "16x2 character LCD (1602)",
+      "category": "Displays & LEDs",
+      "quantity": 1,
+      "location": "",
+      "part_number": "LCD1602 (HD44780)",
+      "summary": "A text display with 2 rows of 16 characters and a blue backlight.",
+      "description": "Shows text and numbers such as sensor readings. This one has the plain 16-pin parallel connection (no I2C adapter), so it needs about 6 Arduino pins plus a potentiometer for contrast; the LiquidCrystal library drives it.",
+      "specs": {
+        "Controller": "HD44780-compatible",
+        "Supply": "5V",
+        "Interface": "16-pin parallel (4-bit mode usable)"
+      },
+      "tags": [
+        "lcd",
+        "display",
+        "text"
+      ],
+      "photos": [
+        {
+          "file": "images/DSP-001-1.jpg",
+          "source": "HardwarePics/20261124_184847.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "DSP-002",
+      "name": "8x8 LED dot matrix",
+      "category": "Displays & LEDs",
+      "quantity": 1,
+      "location": "",
+      "part_number": "",
+      "summary": "An 8x8 grid of red LEDs for showing simple icons, letters or scrolling text.",
+      "description": "Driven by scanning rows and columns; easiest with a MAX7219 driver board or shift registers (IC-001). Without a driver it uses 16 pins.",
+      "specs": {
+        "LEDs": "64 (8x8)"
+      },
+      "tags": [
+        "led",
+        "matrix",
+        "display"
+      ],
+      "photos": [
+        {
+          "file": "images/DSP-002-1.jpg",
+          "source": "HardwarePics/20261124_184743.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "DSP-003",
+      "name": "4-digit 7-segment display",
+      "category": "Displays & LEDs",
+      "quantity": 1,
+      "location": "",
+      "part_number": "",
+      "summary": "Shows four numbers, like a digital clock.",
+      "description": "Each digit is made of 7 LED segments plus a dot. The digits share pins and are lit one after another quickly (multiplexing). Often driven with the 74HC595 (IC-001).",
+      "specs": {
+        "Digits": "4"
+      },
+      "tags": [
+        "7-segment",
+        "display"
+      ],
+      "photos": [
+        {
+          "file": "images/DSP-003-1.jpg",
+          "source": "HardwarePics/20261124_184743.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "Common-anode or common-cathode? Check the part number on its side.",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "DSP-004",
+      "name": "Single-digit 7-segment display",
+      "category": "Displays & LEDs",
+      "quantity": 1,
+      "location": "",
+      "part_number": "",
+      "summary": "Shows one number (0–9) using 7 LED segments.",
+      "description": "A good first display project: each segment is an LED that needs its own current-limiting resistor (about 220Ω).",
+      "specs": {
+        "Digits": "1"
+      },
+      "tags": [
+        "7-segment",
+        "display"
+      ],
+      "photos": [
+        {
+          "file": "images/DSP-004-1.jpg",
+          "source": "HardwarePics/20261124_184956.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "Common-anode or common-cathode? Check the part number on its side.",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "DSP-005",
+      "name": "RGB LED module (KY-016 style)",
+      "category": "Displays & LEDs",
+      "quantity": 1,
+      "location": "",
+      "part_number": "KY-016",
+      "summary": "An LED that can produce any colour by mixing red, green and blue.",
+      "description": "Three LEDs in one package with resistors already on the board. Connect R, G and B to three PWM pins and set each brightness to mix colours. Pins: R, G, B, GND.",
+      "specs": {
+        "Pins": "R, G, B, GND (common cathode)"
+      },
+      "tags": [
+        "led",
+        "rgb"
+      ],
+      "photos": [
+        {
+          "file": "images/DSP-005-1.jpg",
+          "source": "HardwarePics/20261124_185020.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "MOT-001",
+      "name": "SG90 micro servo",
+      "category": "Motors & Actuators",
+      "quantity": 1,
+      "location": "",
+      "part_number": "Tower Pro SG90",
+      "summary": "A small motor that turns to an exact angle (0–180°) on command.",
+      "description": "Unlike a normal motor it holds a position: tell it 'go to 90°' and it stays there. Used for robot arms, pointers, steering and locks. Comes with plastic horns and screws. Wires: brown = GND, red = 5V, orange = signal (PWM pin). Use a separate 5V supply if it jitters.",
+      "specs": {
+        "Supply": "4.8–6V",
+        "Rotation": "about 180°",
+        "Torque": "about 1.8 kg·cm",
+        "Wires": "brown GND, red +5V, orange signal"
+      },
+      "tags": [
+        "servo",
+        "motor"
+      ],
+      "photos": [
+        {
+          "file": "images/MOT-001-1.jpg",
+          "source": "HardwarePics/20261124_185437.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "MOT-002",
+      "name": "28BYJ-48 5V stepper motor",
+      "category": "Motors & Actuators",
+      "quantity": 2,
+      "location": "",
+      "part_number": "28BYJ-48",
+      "summary": "A motor that turns in small precise steps, good for slow accurate positioning.",
+      "description": "Geared stepper motor driven by the ULN2003 board (DRV-002). It is slow but precise (about 2048 steps per full turn), used for rotating platforms, clock hands and blinds. You have two units with different labels: 'STEP MOTOR 28BYJ-48 5V DC' and 'USM-28BY-48 Unipolar Stepper'.",
+      "specs": {
+        "Supply": "5V",
+        "Type": "Unipolar, 4-phase, geared ~1:64",
+        "Steps/rev": "about 2048 (half-step 4096)"
+      },
+      "tags": [
+        "stepper",
+        "motor"
+      ],
+      "photos": [
+        {
+          "file": "images/MOT-002-1.jpg",
+          "source": "HardwarePics/20261124_185518.jpg"
+        },
+        {
+          "file": "images/MOT-002-2.jpg",
+          "source": "HardwarePics/20261124_185613.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": "There is only one ULN2003 driver; a second driver is needed to run both motors at once."
+    },
+    {
+      "id": "MOT-003",
+      "name": "N20 12V 140RPM micro gear motor with encoder",
+      "category": "Motors & Actuators",
+      "quantity": 1,
+      "location": "",
+      "part_number": "N20 12V 140RPM",
+      "summary": "A tiny geared DC motor with an encoder that reports how far and how fast it turns.",
+      "description": "Good for small wheeled robots that need speed or distance control. The two motor wires connect to a motor driver (e.g. DRV-001); the other wires are the encoder (power plus two signal channels, A and B) which go to microcontroller input pins.",
+      "specs": {
+        "Rated voltage": "12V",
+        "Speed": "140 RPM",
+        "Feedback": "Hall encoder (A/B)"
+      },
+      "tags": [
+        "dc-motor",
+        "encoder",
+        "gear-motor"
+      ],
+      "photos": [
+        {
+          "file": "images/MOT-003-1.jpg",
+          "source": "HardwarePics/20261124_185537.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": {
+        "vendor": "Robu.in",
+        "order_id": "1968234",
+        "date": "2024-03-16",
+        "unit_price": "₹469"
+      },
+      "notes": ""
+    },
+    {
+      "id": "MOT-004",
+      "name": "12V 300RPM geared DC motor",
+      "category": "Motors & Actuators",
+      "quantity": 1,
+      "location": "",
+      "part_number": "Geared motor 12V 300RPM",
+      "summary": "A strong geared DC motor for wheels or mechanisms.",
+      "description": "Bigger and stronger than the N20. Needs a motor driver able to handle 12V and its current, such as an L298N or a larger driver. The DRV8833 is limited to 10.8V.",
+      "specs": {
+        "Rated voltage": "12V DC",
+        "Speed": "300 RPM"
+      },
+      "tags": [
+        "dc-motor",
+        "gear-motor"
+      ],
+      "photos": [
+        {
+          "file": "images/MOT-004-1.jpg",
+          "source": "HardwarePics/20261124_185500.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": ""
+    },
+    {
+      "id": "MOT-005",
+      "name": "Mini submersible water pump",
+      "category": "Motors & Actuators",
+      "quantity": 1,
+      "location": "",
+      "part_number": "",
+      "summary": "A small pump that moves water when powered; used for plant watering projects.",
+      "description": "Must be fully under water when running. Switch it with a relay (DRV-003) or transistor, never directly from a microcontroller pin. Pairs with the soil moisture sensor (SEN-003) for automatic watering.",
+      "specs": {
+        "Typical supply": "3–5V DC (unconfirmed)"
+      },
+      "tags": [
+        "pump",
+        "water"
+      ],
+      "photos": [
+        {
+          "file": "images/MOT-005-1.jpg",
+          "source": "HardwarePics/20261124_185557.jpg"
+        }
+      ],
+      "confidence": "medium",
+      "review": "No label visible. Check the voltage rating on the packaging or order page.",
+      "order": null,
+      "notes": ""
+    },
+    {
+      "id": "INP-001",
+      "name": "IR remote control (21-key)",
+      "category": "Input & Controls",
+      "quantity": 1,
+      "location": "",
+      "part_number": "",
+      "summary": "A TV-style remote you can use to control your projects wirelessly.",
+      "description": "Sends infrared codes that the IR receiver (SEN-006) picks up. Each button sends a different code your sketch can react to.",
+      "specs": {
+        "Buttons": "21",
+        "Battery": "CR2025 coin cell (typical)"
+      },
+      "tags": [
+        "infrared",
+        "remote"
+      ],
+      "photos": [
+        {
+          "file": "images/INP-001-1.jpg",
+          "source": "HardwarePics/20261124_184925.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "INP-002",
+      "name": "Rotary potentiometers",
+      "category": "Input & Controls",
+      "quantity": 4,
+      "location": "",
+      "part_number": "B10K, B5K, B1K, unknown",
+      "summary": "Knobs whose resistance changes when turned; used to adjust values such as brightness, speed or LCD contrast.",
+      "description": "Connect the outer pins to 5V and GND and the middle pin to an analog input to read the knob position. 'B' means linear taper. Values seen: B10K (10kΩ), B5K (5kΩ), B1K (1kΩ), and one unreadable.",
+      "specs": {
+        "Taper": "B (linear)",
+        "Values": "10kΩ, 5kΩ, 1kΩ, 1 unknown"
+      },
+      "tags": [
+        "potentiometer",
+        "knob"
+      ],
+      "photos": [
+        {
+          "file": "images/INP-002-1.jpg",
+          "source": "HardwarePics/20261124_185714.jpg"
+        }
+      ],
+      "confidence": "medium",
+      "review": "Read the value printed on the fourth potentiometer.",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "PWR-001",
+      "name": "Breadboard power supply module (MB102 style)",
+      "category": "Power",
+      "quantity": 1,
+      "location": "",
+      "part_number": "MB102",
+      "summary": "Plugs onto a breadboard and supplies both 3.3V and 5V rails.",
+      "description": "Feed it from a DC barrel jack (about 6.5–12V) or USB; jumpers set each breadboard rail to 3.3V, 5V or off. Handy for powering modules separately from the Arduino.",
+      "specs": {
+        "Input": "6.5–12V DC jack or USB",
+        "Outputs": "3.3V and 5V (jumper selectable)"
+      },
+      "tags": [
+        "power",
+        "breadboard"
+      ],
+      "photos": [
+        {
+          "file": "images/PWR-001-1.jpg",
+          "source": "HardwarePics/20261124_184935.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "PWR-002",
+      "name": "9V battery with snap connector",
+      "category": "Power",
+      "quantity": 2,
+      "location": "",
+      "part_number": "Hi-Watt 9V",
+      "summary": "Portable 9V power source.",
+      "description": "Fine for powering an Arduino through its barrel jack or VIN for short periods, but they drain quickly. Not good for motors.",
+      "specs": {
+        "Voltage": "9V"
+      },
+      "tags": [
+        "battery"
+      ],
+      "photos": [
+        {
+          "file": "images/PWR-002-1.jpg",
+          "source": "HardwarePics/20261124_185901.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": ""
+    },
+    {
+      "id": "PWR-003",
+      "name": "Bench power supply (Nice-Power SPS305)",
+      "category": "Power",
+      "quantity": 1,
+      "location": "",
+      "part_number": "SPS305",
+      "summary": "An adjustable lab power supply for powering and testing circuits safely.",
+      "description": "Set the exact voltage (0–30V) and a current limit (0–5A) so a mistake in your circuit doesn't destroy parts. Also has a 5V/2A USB port. Ideal for running 12V motors.",
+      "specs": {
+        "Output": "0–30V, 0–5A (150W)",
+        "Extra": "5V/2A USB"
+      },
+      "tags": [
+        "power",
+        "lab"
+      ],
+      "photos": [
+        {
+          "file": "images/PWR-003-1.jpg",
+          "source": "HardwarePics/20261124_190026.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": {
+        "vendor": "Amazon.in",
+        "date": "2024-03-08"
+      },
+      "notes": ""
+    },
+    {
+      "id": "PRT-001",
+      "name": "830-point breadboard",
+      "category": "Prototyping",
+      "quantity": 1,
+      "location": "",
+      "part_number": "",
+      "summary": "A board for building circuits without soldering.",
+      "description": "Push component legs and jumper wires into the holes; each short row of 5 holes is connected, and the long + / − rails along the edges carry power.",
+      "specs": {
+        "Tie points": "830"
+      },
+      "tags": [
+        "breadboard"
+      ],
+      "photos": [
+        {
+          "file": "images/PRT-001-1.jpg",
+          "source": "HardwarePics/20261124_185911.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
+    },
+    {
+      "id": "PRT-002",
+      "name": "Mini breadboard (170-point)",
+      "category": "Prototyping",
+      "quantity": 1,
+      "location": "",
+      "part_number": "",
+      "summary": "A small solderless breadboard for compact circuits.",
+      "description": "Same idea as the full breadboard but with no power rails. Often stuck onto a project or robot chassis.",
+      "specs": {
+        "Tie points": "170"
+      },
+      "tags": [
+        "breadboard"
+      ],
+      "photos": [
+        {
+          "file": "images/PRT-002-1.jpg",
+          "source": "HardwarePics/20261124_185901.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": ""
+    },
+    {
+      "id": "TOOL-001",
+      "name": "Digital multimeter (Mastech MAS830L)",
+      "category": "Tools",
+      "quantity": 1,
+      "location": "",
+      "part_number": "MAS830L",
+      "summary": "Measures voltage, current, resistance and checks diodes/continuity.",
+      "description": "Your most important debugging tool: check a supply is really 5V, find broken wires, check resistor values. Has a backlight.",
+      "specs": {
+        "Measures": "DC/AC voltage, DC current, resistance, diode, transistor hFE"
+      },
+      "tags": [
+        "multimeter",
+        "test"
+      ],
+      "photos": [
+        {
+          "file": "images/TOOL-001-1.jpg",
+          "source": "HardwarePics/20261124_190101.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": {
+        "vendor": "Amazon.in",
+        "date": "2024-03-09"
+      },
+      "notes": ""
+    },
+    {
+      "id": "TOOL-002",
+      "name": "Soldering iron",
+      "category": "Tools",
+      "quantity": 1,
+      "location": "",
+      "part_number": "",
+      "summary": "Melts solder to permanently join wires and components.",
+      "description": "Use for attaching header pins to modules and making permanent circuits. Yellow mains-powered pencil iron (no temperature control visible).",
+      "specs": {},
+      "tags": [
+        "soldering"
+      ],
+      "photos": [
+        {
+          "file": "images/TOOL-002-1.jpg",
+          "source": "HardwarePics/20261124_185826.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": ""
+    },
+    {
+      "id": "TOOL-003",
+      "name": "Desoldering pump",
+      "category": "Tools",
+      "quantity": 1,
+      "location": "",
+      "part_number": "",
+      "summary": "A spring-loaded 'solder sucker' to remove melted solder.",
+      "description": "Press the plunger, melt the joint with the iron, then press the button to suck the solder away. Used to fix mistakes or remove parts.",
+      "specs": {},
+      "tags": [
+        "soldering"
+      ],
+      "photos": [
+        {
+          "file": "images/TOOL-003-1.jpg",
+          "source": "HardwarePics/20261124_185826.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": ""
+    },
+    {
+      "id": "TOOL-004",
+      "name": "Desoldering wick (braid)",
+      "category": "Tools",
+      "quantity": 1,
+      "location": "",
+      "part_number": "",
+      "summary": "Copper braid that soaks up melted solder.",
+      "description": "Lay it on a joint and press with the iron; the solder wicks into the braid. Good for cleaning pads.",
+      "specs": {},
+      "tags": [
+        "soldering"
+      ],
+      "photos": [
+        {
+          "file": "images/TOOL-004-1.jpg",
+          "source": "HardwarePics/20261124_185826.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": ""
+    },
+    {
+      "id": "TOOL-005",
+      "name": "Hand drill / pin vise",
+      "category": "Tools",
+      "quantity": 1,
+      "location": "",
+      "part_number": "",
+      "summary": "A small hand-turned drill for making holes in PCBs, plastic or wood.",
+      "description": "Useful for enlarging holes or making mounting holes in enclosures.",
+      "specs": {},
+      "tags": [
+        "tool"
+      ],
+      "photos": [
+        {
+          "file": "images/TOOL-005-1.jpg",
+          "source": "HardwarePics/20261124_185826.jpg"
+        }
+      ],
+      "confidence": "medium",
+      "review": "Confirm this tool is a hand drill/pin vise.",
+      "order": null,
+      "notes": ""
+    },
+    {
+      "id": "STO-001",
+      "name": "Amazon Basics 32GB microSDHC card",
+      "category": "Storage",
+      "quantity": 1,
+      "location": "",
+      "part_number": "",
+      "summary": "Storage card; for example the operating system for the Raspberry Pi.",
+      "description": "",
+      "specs": {
+        "Capacity": "32GB"
+      },
+      "tags": [
+        "microsd"
+      ],
+      "photos": [
+        {
+          "file": "images/STO-001-1.jpg",
+          "source": "HardwarePics/20261124_190123.jpg"
+        }
+      ],
+      "confidence": "high",
+      "review": "",
+      "order": null,
+      "notes": ""
+    },
+    {
+      "id": "STO-002",
+      "name": "SanDisk Ultra 128GB microSDXC card",
+      "category": "Storage",
+      "quantity": 1,
+      "location": "",
+      "part_number": "",
+      "summary": "Larger, faster storage card.",
+      "description": "",
+      "specs": {
+        "Capacity": "128GB",
+        "Class": "UHS-I, A1"
+      },
+      "tags": [
+        "microsd"
+      ],
+      "photos": [],
+      "confidence": "medium",
+      "review": "Bought on Amazon but not photographed. Find it and add a photo.",
+      "order": {
+        "vendor": "Amazon.in",
+        "date": "2024-03-09"
+      },
+      "notes": ""
+    },
+    {
+      "id": "KIT-001",
+      "name": "Quad Store Super Starter Kit (remaining contents)",
+      "category": "Kits",
+      "quantity": 1,
+      "location": "",
+      "part_number": "",
+      "summary": "The Arduino starter kit many of the modules above came from. Its remaining small parts are not inventoried yet.",
+      "description": "According to the product listing, the kit also includes items such as resistors, LEDs, jumper wires, buttons and a buzzer. These were not photographed. Photograph them and add each as its own item.",
+      "specs": {},
+      "tags": [
+        "kit"
+      ],
+      "photos": [],
+      "confidence": "low",
+      "review": "Photograph the rest of the kit's contents so they can be added individually.",
+      "order": {
+        "vendor": "Amazon.in",
+        "date": "2024-03-09"
+      },
+      "notes": ""
+    }
+  ]
+}
