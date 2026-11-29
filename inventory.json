@@ -123,8 +123,8 @@
           "source": "HardwarePics/20261124_190326.jpg"
         }
       ],
-      "confidence": "medium",
-      "review": "The starter kit was sold as 'for Uno R4', but this board looks like an Uno R3 clone (large DIP ATmega328P chip). Confirm the board version.",
+      "confidence": "high",
+      "review": "",
       "order": null,
       "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
     },
@@ -628,7 +628,7 @@
         }
       ],
       "confidence": "high",
-      "review": "Common-anode or common-cathode? Check the part number on its side.",
+      "review": "",
       "order": null,
       "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
     },
@@ -655,7 +655,7 @@
         }
       ],
       "confidence": "high",
-      "review": "Common-anode or common-cathode? Check the part number on its side.",
+      "review": "",
       "order": null,
       "notes": "Probably from the Quad Store Super Starter Kit (KIT-001)."
     },
